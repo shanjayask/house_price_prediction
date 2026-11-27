@@ -40,6 +40,7 @@ export default function SignUpPage() {
     setLoading(false);
 
     if (!res.ok) {
+<<<<<<< HEAD
       setError(res.error || "Unable to create your account.");
       return;
     }
@@ -51,12 +52,24 @@ export default function SignUpPage() {
         window.scrollTo({ top: 0, behavior: "smooth" });
       }, 600);
     }
+=======
+      setError(res.error || "Unable to create your demo account.");
+      return;
+    }
+
+    setSuccess(res.message || "Account created. Redirecting to your SquareFootIQ dashboard...");
+    setTimeout(() => {
+      setView("result");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }, 600);
+>>>>>>> origin/main
   };
 
   return (
     <AuthSplitShell
       eyebrow="SquareFootIQ · Create Account"
       title="Begin Your Architectural Plan"
+<<<<<<< HEAD
       subtitle="Create a SquareFootIQ account to personalize your project dashboard, floor plans, and downloadable cost reports."
       imageSrc={DESIGN_IMAGE_ASSETS.heroVilla}
       imageCaption="SquareFootIQ Modern Courtyard Residence · Reference Visualization"
@@ -68,6 +81,18 @@ export default function SignUpPage() {
           <strong className="text-[#261E31]">Supabase Registration:</strong> Your account is
           securely managed by Supabase. Depending on your project’s email confirmation settings,
           you may need to verify your email before logging in.
+=======
+      subtitle="Register a SquareFootIQ demo profile to personalize your project dashboard, floor plans, and downloadable cost reports."
+      imageSrc={DESIGN_IMAGE_ASSETS.heroVilla}
+      imageCaption="SquareFootIQ Modern Courtyard Residence · Reference Visualization"
+    >
+      {/* Honest Frontend Demo Notice */}
+      <div className="rounded-xl border border-[#CDC4DC] bg-[#F3EEF8] p-3.5 text-xs text-[#4A3D5C] flex items-start gap-2.5">
+        <Info className="w-4 h-4 text-[#6E5A88] shrink-0 mt-0.5" />
+        <p className="leading-relaxed">
+          <strong className="text-[#261E31]">Demo Registration:</strong> Accounts created here work
+          within this frontend browser session only and are not stored in a live backend database.
+>>>>>>> origin/main
         </p>
       </div>
 
@@ -243,7 +268,11 @@ export default function SignUpPage() {
             className="w-4 h-4 mt-0.5 accent-[#6E5A88] rounded shrink-0"
           />
           <span className="leading-relaxed">
+<<<<<<< HEAD
             I accept the{" "}
+=======
+            I understand that SquareFootIQ currently runs in frontend demo mode and accept the{" "}
+>>>>>>> origin/main
             <span className="font-bold text-[#261E31]">Terms &amp; Conditions</span> for sample
             architectural and budget planning estimates.
           </span>

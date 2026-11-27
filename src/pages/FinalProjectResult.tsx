@@ -7,8 +7,11 @@ import {
   CheckCircle2,
   Edit3,
   RotateCcw,
+<<<<<<< HEAD
   ImagePlus,
   Loader2,
+=======
+>>>>>>> origin/main
 } from "lucide-react";
 import { useProject } from "../context/ProjectContext";
 import { useAuth } from "../context/AuthContext";
@@ -26,7 +29,10 @@ import { ARCHITECTURAL_STYLES, DESIGN_IMAGE_ASSETS, INTERIOR_STYLES, STYLE_GALLE
 import { QUALITY_TIERS } from "../data/regionalRates";
 import { formatCurrency } from "../services/currencyService";
 import { generateInteriorDesignSync } from "../services/interiorDesignService";
+<<<<<<< HEAD
 import { generateArchitecturalImage } from "../services/houseDesignService";
+=======
+>>>>>>> origin/main
 import { generateProjectPdfReport } from "../services/reportService";
 
 const CHART_COLORS = ["#6E5A88", "#907AA9", "#CDC4DC", "#4A3D5C", "#B0A2C4"];
@@ -49,7 +55,10 @@ export default function FinalProjectResult() {
     setAcceptedImprovement,
     constructionResult,
     materialResult,
+<<<<<<< HEAD
     cloudSaveState,
+=======
+>>>>>>> origin/main
     houseDesign,
     floorPlanResult,
     startNewProjectAtStep,
@@ -62,9 +71,12 @@ export default function FinalProjectResult() {
   const [interiorRoom, setInteriorRoom] = useState("Living Room");
   const [interiorStyle, setInteriorStyle] = useState<string>("Modern");
   const [pdfSaved, setPdfSaved] = useState(false);
+<<<<<<< HEAD
   const [generatedImage, setGeneratedImage] = useState("");
   const [imageGenerationLoading, setImageGenerationLoading] = useState(false);
   const [imageGenerationError, setImageGenerationError] = useState("");
+=======
+>>>>>>> origin/main
 
   const activePlan = floorPlanResult.options[selectedPlanIndex] || floorPlanResult.options[0];
   const activeFloor = activePlan?.floors[activeFloorIdx] || activePlan?.floors[0];
@@ -115,6 +127,7 @@ export default function FinalProjectResult() {
     setActiveFloorIdx(0);
   };
 
+<<<<<<< HEAD
   const handleGenerateImage = async () => {
     if (imageGenerationLoading) return;
     setImageGenerationError("");
@@ -139,6 +152,8 @@ export default function FinalProjectResult() {
     }
   };
 
+=======
+>>>>>>> origin/main
   return (
     <div className="space-y-12 animate-editorial">
       {/* Top Cohesive Result Header & Edit/Regenerate Toolbar */}
@@ -147,7 +162,11 @@ export default function FinalProjectResult() {
           <div className="space-y-1.5">
             <p className="text-xs font-bold text-[#6E5A88]">
               {isAuthenticated && user
+<<<<<<< HEAD
                 ? `SquareFootIQ · Welcome, ${user.fullName} · Project Dashboard`
+=======
+                ? `SquareFootIQ · Welcome, ${user.fullName} (Demo Session) · Project Dashboard`
+>>>>>>> origin/main
                 : "SquareFootIQ · Project Dashboard & Architectural Dossier"}
             </p>
             <div className="flex flex-wrap items-center gap-3">
@@ -164,6 +183,7 @@ export default function FinalProjectResult() {
               {constructionResult.effectiveBuiltUpSqFt.toLocaleString()} sq. ft. built-up ·{" "}
               {houseDesign.style} {constructionConfig.buildingType}
             </p>
+<<<<<<< HEAD
             {isAuthenticated && (
               <p role="status" className="text-xs text-[#6E5A88]">
                 {cloudSaveState === "saving" && "Saving project to your account..."}
@@ -171,6 +191,8 @@ export default function FinalProjectResult() {
                 {cloudSaveState === "error" && "Project could not be saved. Check the Supabase migration and connection."}
               </p>
             )}
+=======
+>>>>>>> origin/main
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
@@ -307,7 +329,11 @@ export default function FinalProjectResult() {
 
       <TransparencyBanner
         title="Sample Data & Conceptual Design Notice"
+<<<<<<< HEAD
         message={`Use Generate AI Visualization to create an exterior image from your design brief. Construction budgets and material prices use sample regional averages (${landInfo.country}, ref ${constructionResult.referenceDate}) and sample exchange rates—never presented as verified contractor quotes.`}
+=======
+        message={`Architectural visuals are clearly labelled reference images until an AI image API is connected. Construction budgets and material prices use sample regional averages (${landInfo.country}, ref ${constructionResult.referenceDate}) and sample exchange rates—never presented as verified contractor quotes.`}
+>>>>>>> origin/main
       />
 
       {/* A. FINAL HOUSE DESIGN */}
@@ -317,7 +343,11 @@ export default function FinalProjectResult() {
             <p className="text-xs font-bold text-[#6E5A88]">A · Final House Design</p>
             <h3 className="text-2xl font-bold text-[#261E31]">{houseDesign.conceptTitle}</h3>
           </div>
+<<<<<<< HEAD
           <div className="flex flex-wrap gap-1.5">
+=======
+          <div className="flex gap-1.5">
+>>>>>>> origin/main
             {(
               [
                 { id: "exterior", label: "Exterior Reference" },
@@ -338,6 +368,7 @@ export default function FinalProjectResult() {
                 {t.label}
               </button>
             ))}
+<<<<<<< HEAD
             <button
               type="button"
               onClick={handleGenerateImage}
@@ -349,6 +380,8 @@ export default function FinalProjectResult() {
                 : <ImagePlus className="w-3.5 h-3.5" />}
               <span>{imageGenerationLoading ? "Generating..." : generatedImage ? "Regenerate AI Image" : "Generate AI Visualization"}</span>
             </button>
+=======
+>>>>>>> origin/main
           </div>
         </div>
 
@@ -357,8 +390,13 @@ export default function FinalProjectResult() {
             <div className="aspect-[16/9]">
               {elevationTab === "exterior" ? (
                 <ArchitecturalImageFrame
+<<<<<<< HEAD
                   src={generatedImage || houseDesign.referenceImage}
                   alt={`${houseDesign.conceptTitle} architectural visualization`}
+=======
+                  src={houseDesign.referenceImage}
+                  alt={`${houseDesign.conceptTitle} reference architectural visualization`}
+>>>>>>> origin/main
                   fallback={<HouseElevationSVG variant={houseDesign.svgVariant} view="exterior" />}
                 />
               ) : (
@@ -366,6 +404,7 @@ export default function FinalProjectResult() {
               )}
             </div>
             <div className="px-5 py-3 border-t border-[#CDC4DC] bg-[#F3EEF8]/60 text-xs text-[#4A3D5C] italic">
+<<<<<<< HEAD
               {imageGenerationLoading
                 ? "Gemini is creating your architectural visualization. This may take up to a minute."
                 : generatedImage
@@ -382,6 +421,10 @@ export default function FinalProjectResult() {
                 {imageGenerationError} The existing sample image remains available; you can try again.
               </div>
             )}
+=======
+              {houseDesign.sourceLabel}
+            </div>
+>>>>>>> origin/main
           </div>
 
           <div className="xl:col-span-4 bg-white rounded-2xl border border-[#CDC4DC] p-6 space-y-4">
@@ -787,7 +830,11 @@ export default function FinalProjectResult() {
           }
           afterContent={
             <ArchitecturalImageFrame
+<<<<<<< HEAD
               src={generatedImage || houseDesign.referenceImage}
+=======
+              src={houseDesign.referenceImage}
+>>>>>>> origin/main
               alt="Completed proposed residence visualization"
               fallback={<HouseElevationSVG variant={houseDesign.svgVariant} view="exterior" />}
             />

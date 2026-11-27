@@ -30,7 +30,11 @@ export default function ForgotPasswordPage() {
 
     setSuccess(
       res.message ||
+<<<<<<< HEAD
         "If an account exists for that email, a password reset link has been sent."
+=======
+        "Demo reset requested. Connect Firebase or Supabase Auth to send real recovery emails."
+>>>>>>> origin/main
     );
   };
 
@@ -45,9 +49,14 @@ export default function ForgotPasswordPage() {
       <div className="rounded-xl border border-[#CDC4DC] bg-[#F3EEF8] p-3.5 text-xs text-[#4A3D5C] flex items-start gap-2.5">
         <Info className="w-4 h-4 text-[#6E5A88] shrink-0 mt-0.5" />
         <p className="leading-relaxed">
+<<<<<<< HEAD
           <strong className="text-[#261E31]">Account Recovery:</strong> Supabase will send a
           password reset link if the address is registered. Configure an email provider in the
           Supabase dashboard to deliver recovery messages.
+=======
+          <strong className="text-[#261E31]">Demo Recovery Flow:</strong> No outbound email is sent
+          until Firebase or Supabase Authentication is connected.
+>>>>>>> origin/main
         </p>
       </div>
 

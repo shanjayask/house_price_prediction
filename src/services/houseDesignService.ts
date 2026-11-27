@@ -39,6 +39,7 @@ export interface HouseDesignResult {
   };
 }
 
+<<<<<<< HEAD
 export async function generateArchitecturalImage(input: HouseDesignInput): Promise<string> {
   const apiUrl =
     (import.meta.env.VITE_ML_API_URL as string | undefined)?.replace(/\/$/, "") ||
@@ -81,6 +82,8 @@ export async function generateArchitecturalImage(input: HouseDesignInput): Promi
   return `data:${data.mime_type || "image/png"};base64,${data.image_data}`;
 }
 
+=======
+>>>>>>> origin/main
 export function generateHouseDesignSync(input: HouseDesignInput): HouseDesignResult {
   const galleryMatch = STYLE_GALLERY.find((s) => s.id === input.style) || STYLE_GALLERY[0];
   const floors = Math.max(1, Number(input.floors) || 2);
@@ -121,7 +124,11 @@ export function generateHouseDesignSync(input: HouseDesignInput): HouseDesignRes
 
   return {
     isAiImageApiConnected: false,
+<<<<<<< HEAD
     sourceLabel: "Sample fallback architectural image · Gemini image generation available",
+=======
+    sourceLabel: "Reference Architectural Visualization (Sample Image — AI Image API Not Connected)",
+>>>>>>> origin/main
     conceptTitle,
     svgVariant: galleryMatch.svgVariant,
     referenceImage: galleryMatch.image || DESIGN_IMAGE_ASSETS.heroVilla,
