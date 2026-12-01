@@ -1,13 +1,4 @@
 node_modules/
-<<<<<<< HEAD
-dist/
-backend/venv/
-.env
-.env.local
-backend/.env
-__pycache__/
-*.pyc
-=======
 build/
 dist/
 coverage/
@@ -15,4 +6,6 @@ coverage/
 *.log
 .env*
 !.env.example
->>>>>>> origin/main
+backend/venv/
+__pycache__/
+*.pyc

@@ -3,18 +3,10 @@ import { Eye, EyeOff, Loader2, AlertCircle, CheckCircle2, Info } from "lucide-re
 import AuthSplitShell from "../components/auth/AuthSplitShell";
 import { useAuth } from "../context/AuthContext";
 import { useProject } from "../context/ProjectContext";
-<<<<<<< HEAD
 import { DESIGN_IMAGE_ASSETS } from "../data/designPresets";
 
 export default function LoginPage() {
   const { login, triggerGoogleUiNotice, isSupabaseConfigured, supabaseConfigDiagnostics } = useAuth();
-=======
-import { DEMO_ACCOUNT_HINT } from "../services/authService";
-import { DESIGN_IMAGE_ASSETS } from "../data/designPresets";
-
-export default function LoginPage() {
-  const { login, triggerGoogleUiNotice } = useAuth();
->>>>>>> origin/main
   const { setView } = useProject();
 
   const [email, setEmail] = useState("");
@@ -26,7 +18,6 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [googleNotice, setGoogleNotice] = useState("");
-<<<<<<< HEAD
   const configMessage = !supabaseConfigDiagnostics.urlPresent
     ? "VITE_SUPABASE_URL is missing from the root .env.local file."
     : !supabaseConfigDiagnostics.urlValid
@@ -36,8 +27,6 @@ export default function LoginPage() {
         : supabaseConfigDiagnostics.keyFormat === "unsupported"
           ? "The configured key does not match the supported publishable or legacy anon key format."
           : `Local config check: project URL is valid (${supabaseConfigDiagnostics.projectRef}) and the ${supabaseConfigDiagnostics.keyFormat} key format is recognized. The key must also belong to this project.`;
-=======
->>>>>>> origin/main
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -67,16 +56,6 @@ export default function LoginPage() {
     setGoogleNotice(res.message || "");
   };
 
-<<<<<<< HEAD
-=======
-  const fillDemoCredentials = () => {
-    setEmail(DEMO_ACCOUNT_HINT.email);
-    setPassword(DEMO_ACCOUNT_HINT.password);
-    setError("");
-    setGoogleNotice("");
-  };
-
->>>>>>> origin/main
   return (
     <AuthSplitShell
       eyebrow="SquareFootIQ · Member Access"
@@ -85,7 +64,6 @@ export default function LoginPage() {
       imageSrc={DESIGN_IMAGE_ASSETS.luxuryVilla}
       imageCaption="SquareFootIQ Twilight Courtyard Villa · Reference Architectural Concept"
     >
-<<<<<<< HEAD
       {/* Supabase Authentication Status */}
       <div className="rounded-xl border border-[#CDC4DC] bg-[#F3EEF8] p-3.5 text-xs text-[#4A3D5C] flex items-start gap-2.5">
         <Info className="w-4 h-4 text-[#6E5A88] shrink-0 mt-0.5" />
@@ -94,24 +72,6 @@ export default function LoginPage() {
           <p className="leading-relaxed">
             {configMessage} Restart Vite after changing environment variables.
           </p>
-=======
-      {/* Honest Frontend Demo Auth Banner */}
-      <div className="rounded-xl border border-[#CDC4DC] bg-[#F3EEF8] p-3.5 text-xs text-[#4A3D5C] flex items-start gap-2.5">
-        <Info className="w-4 h-4 text-[#6E5A88] shrink-0 mt-0.5" />
-        <div className="space-y-1">
-          <p className="font-bold text-[#261E31]">Frontend Demo Authentication</p>
-          <p className="leading-relaxed">
-            Accounts run locally in your browser session only (not securely persisted on a server)
-            and are modularly structured for Firebase or Supabase Auth integration.
-          </p>
-          <button
-            type="button"
-            onClick={fillDemoCredentials}
-            className="text-[#6E5A88] font-bold underline hover:opacity-80"
-          >
-            Fill Demo Account ({DEMO_ACCOUNT_HINT.email})
-          </button>
->>>>>>> origin/main
         </div>
       </div>
 
@@ -196,11 +156,7 @@ export default function LoginPage() {
               onChange={(e) => setRememberMe(e.target.checked)}
               className="w-4 h-4 accent-[#6E5A88] rounded"
             />
-<<<<<<< HEAD
             <span>Remember me on this device</span>
-=======
-            <span>Remember me (demo session)</span>
->>>>>>> origin/main
           </label>
 
           <button

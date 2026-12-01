@@ -68,7 +68,6 @@
 input[type="range"] {
   accent-color: #6E5A88;
 }
-<<<<<<< HEAD
 @keyframes image-generation-progress {
   from { transform: translateX(-110%); }
   to { transform: translateX(310%); }
@@ -77,6 +76,3 @@ input[type="range"] {
 .animate-image-progress {
   animation: image-generation-progress 1.5s ease-in-out infinite;
 }
-
-=======
->>>>>>> origin/main

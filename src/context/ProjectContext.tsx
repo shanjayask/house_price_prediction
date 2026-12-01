@@ -17,11 +17,8 @@ import { generateFloorPlansSync, type FloorPlanResult } from "../services/floorP
 import { type CurrencyCode } from "../services/currencyService";
 import type { AssistantPatchSuggestion } from "../services/aiAssistantService";
 import type { PropertyPredictionResult } from "../services/propertyPredictionService";
-<<<<<<< HEAD
 import { useAuth } from "./AuthContext";
 import { saveProjectSnapshot } from "../services/userDataService";
-=======
->>>>>>> origin/main
 
 export type AppView =
   | "landing"
@@ -132,10 +129,7 @@ interface ProjectContextValue {
   setActiveThreadId: React.Dispatch<React.SetStateAction<string>>;
   propertyPrediction: PropertyPredictionResult | null;
   setPropertyPrediction: React.Dispatch<React.SetStateAction<PropertyPredictionResult | null>>;
-<<<<<<< HEAD
   cloudSaveState: "idle" | "saving" | "saved" | "error";
-=======
->>>>>>> origin/main
   constructionResult: ConstructionCostResult;
   materialResult: MaterialCalculationResult;
   houseDesign: HouseDesignResult;
@@ -147,10 +141,7 @@ interface ProjectContextValue {
 const ProjectContext = createContext<ProjectContextValue | null>(null);
 
 export function ProjectProvider({ children }: { children: React.ReactNode }) {
-<<<<<<< HEAD
   const { user } = useAuth();
-=======
->>>>>>> origin/main
   const [view, setView] = useState<AppView>("landing");
   const [wizardStep, setWizardStep] = useState<number>(1);
   const [projectName, setProjectName] = useState("SquareFootIQ Courtyard Residence");
@@ -253,7 +244,6 @@ export function ProjectProvider({ children }: { children: React.ReactNode }) {
   ]);
   const [activeThreadId, setActiveThreadId] = useState("thread-main");
   const [propertyPrediction, setPropertyPrediction] = useState<PropertyPredictionResult | null>(null);
-<<<<<<< HEAD
   const [cloudSaveState, setCloudSaveState] = useState<"idle" | "saving" | "saved" | "error">("idle");
   const projectRecordId = useMemo(() => {
     if (!user?.id || typeof window === "undefined") return null;
@@ -265,8 +255,6 @@ export function ProjectProvider({ children }: { children: React.ReactNode }) {
     }
     return id;
   }, [user?.id]);
-=======
->>>>>>> origin/main
 
   // Restore session progress if saved in sessionStorage
   useEffect(() => {
@@ -327,7 +315,6 @@ export function ProjectProvider({ children }: { children: React.ReactNode }) {
     ]
   );
 
-<<<<<<< HEAD
   useEffect(() => {
     if (!user || !projectRecordId) {
       setCloudSaveState("idle");
@@ -355,8 +342,6 @@ export function ProjectProvider({ children }: { children: React.ReactNode }) {
     return () => window.clearTimeout(timeout);
   }, [user, projectRecordId, projectName, landInfo, constructionConfig, houseDesignInput, currency, constructionResult, materialResult]);
 
-=======
->>>>>>> origin/main
   const houseDesign = useMemo(
     () =>
       generateHouseDesignSync({
@@ -441,10 +426,7 @@ export function ProjectProvider({ children }: { children: React.ReactNode }) {
     setActiveThreadId,
     propertyPrediction,
     setPropertyPrediction,
-<<<<<<< HEAD
     cloudSaveState,
-=======
->>>>>>> origin/main
     constructionResult,
     materialResult,
     houseDesign,

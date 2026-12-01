@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 import React, { createContext, useContext, useEffect, useState } from "react";
 import {
   getGoogleSignInUiNotice,
@@ -14,29 +13,13 @@ import {
   supabaseClient,
   supabaseConfigDiagnostics,
 } from "../services/supabaseClient";
-=======
-import React, { createContext, useContext, useState } from "react";
-import {
-  clearDemoSession,
-  getGoogleSignInUiNotice,
-  loginWithEmailDemo,
-  requestPasswordResetDemo,
-  restoreDemoSession,
-  signUpWithEmailDemo,
-  type AuthResult,
-  type AuthUser,
-} from "../services/authService";
->>>>>>> origin/main
 
 interface AuthContextValue {
   user: AuthUser | null;
   isAuthenticated: boolean;
-<<<<<<< HEAD
   isReady: boolean;
   isSupabaseConfigured: boolean;
   supabaseConfigDiagnostics: typeof supabaseConfigDiagnostics;
-=======
->>>>>>> origin/main
   login: (email: string, password: string, rememberMe: boolean) => Promise<AuthResult>;
   signup: (payload: {
     fullName: string;
@@ -47,17 +30,12 @@ interface AuthContextValue {
   }) => Promise<AuthResult>;
   requestPasswordReset: (email: string) => Promise<AuthResult>;
   triggerGoogleUiNotice: () => AuthResult;
-<<<<<<< HEAD
   logout: () => Promise<AuthResult>;
-=======
-  logout: () => void;
->>>>>>> origin/main
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-<<<<<<< HEAD
   const [user, setUser] = useState<AuthUser | null>(null);
   const [isReady, setIsReady] = useState(false);
 
@@ -93,25 +71,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     loginWithEmail(email, password, rememberMe);
 
   const signup = (payload: {
-=======
-  const [user, setUser] = useState<AuthUser | null>(() => restoreDemoSession());
-
-  const login = async (email: string, password: string, rememberMe: boolean) => {
-    const res = await loginWithEmailDemo(email, password, rememberMe);
-    if (res.ok && res.user) {
-      setUser(res.user);
-    }
-    return res;
-  };
-
-  const signup = async (payload: {
->>>>>>> origin/main
     fullName: string;
     email: string;
     password: string;
     confirmPassword: string;
     acceptedTerms: boolean;
-<<<<<<< HEAD
   }) => signUpWithEmail(payload);
 
   const logout = async (): Promise<AuthResult> => {
@@ -137,39 +101,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       triggerGoogleUiNotice: getGoogleSignInUiNotice,
       logout,
     }}>
-=======
-  }) => {
-    const res = await signUpWithEmailDemo(payload);
-    if (res.ok && res.user) {
-      setUser(res.user);
-    }
-    return res;
-  };
-
-  const requestPasswordReset = async (email: string) => {
-    return requestPasswordResetDemo(email);
-  };
-
-  const triggerGoogleUiNotice = () => getGoogleSignInUiNotice();
-
-  const logout = () => {
-    clearDemoSession();
-    setUser(null);
-  };
-
-  return (
-    <AuthContext.Provider
-      value={{
-        user,
-        isAuthenticated: Boolean(user),
-        login,
-        signup,
-        requestPasswordReset,
-        triggerGoogleUiNotice,
-        logout,
-      }}
-    >
->>>>>>> origin/main
       {children}
     </AuthContext.Provider>
   );

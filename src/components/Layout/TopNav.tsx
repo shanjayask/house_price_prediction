@@ -36,17 +36,12 @@ export default function TopNav() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-<<<<<<< HEAD
   const handleLogout = async () => {
     const result = await logout();
     if (!result.ok) {
       console.error("Sign out failed:", result.error);
       return;
     }
-=======
-  const handleLogout = () => {
-    logout();
->>>>>>> origin/main
     setProfileOpen(false);
     setMobileOpen(false);
     setView("landing");
@@ -152,11 +147,7 @@ export default function TopNav() {
                   <div className="px-2 py-1.5 border-b border-[#CDC4DC]">
                     <p className="text-xs font-bold text-[#261E31] truncate">{user?.fullName}</p>
                     <p className="text-[11px] text-[#4A3D5C] truncate">{user?.email}</p>
-<<<<<<< HEAD
                     <p className="text-[10px] text-[#6E5A88] mt-0.5">Supabase Session Active</p>
-=======
-                    <p className="text-[10px] text-[#6E5A88] mt-0.5">Demo Session Active</p>
->>>>>>> origin/main
                   </div>
 
                   <button
@@ -244,11 +235,7 @@ export default function TopNav() {
             <div className="rounded-xl border border-[#CDC4DC] bg-white p-3 space-y-2">
               <div className="text-xs">
                 <p className="font-bold text-[#261E31]">{user?.fullName}</p>
-<<<<<<< HEAD
                 <p className="text-[#4A3D5C]">{user?.email} · Supabase Session</p>
-=======
-                <p className="text-[#4A3D5C]">{user?.email} · Demo Session</p>
->>>>>>> origin/main
               </div>
               <button
                 type="button"

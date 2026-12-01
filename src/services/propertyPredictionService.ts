@@ -2,6 +2,7 @@
 import { QUALITY_TIERS, RATE_REFERENCE_DATE } from "../data/regionalRates";
 import { convertToSqFt } from "../utils/unitConversion";
 import { convertFromUsd, type CurrencyCode } from "./currencyService";
+import { ML_API_URL } from "./apiClient";
 
 export interface PropertyPredictionInput {
   locationAddress: string;
@@ -37,10 +38,6 @@ export interface PropertyPredictionResult {
   factors: { factor: string; impact: string; effect: string }[];
 }
 
-const API_URL =
-  (import.meta.env.VITE_ML_API_URL as string | undefined)?.replace(/\/$/, "") ||
-  "http://127.0.0.1:5000";
-
 interface PredictionApiResponse {
   status?: string;
   predicted_price_usd?: number;
@@ -51,6 +48,10 @@ export async function predictPropertyPrice(
   form: PropertyPredictionInput,
   currencyCode: CurrencyCode
 ): Promise<PropertyPredictionResult> {
+
+  if (!ML_API_URL) {
+    throw new Error("The prediction service is not configured. Set VITE_ML_API_URL to your deployed Render backend URL in Vercel.");
+  }
 
   const landAreaSqFt = convertToSqFt(form.landArea, form.landUnit);
   const builtUpSqFt = parseFloat(String(form.builtUpArea)) || 0;
@@ -76,7 +77,7 @@ export async function predictPropertyPrice(
   // Send property details to the Python ML backend.
   let response: Response;
   try {
-    response = await fetch(`${API_URL}/predict`, {
+    response = await fetch(`${ML_API_URL}/predict`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -92,7 +93,7 @@ export async function predictPropertyPrice(
       }),
     });
   } catch {
-    throw new Error("The prediction service is unavailable. Start the Flask backend at http://127.0.0.1:5000 and try again.");
+    throw new Error("The prediction service is unavailable. Check that the configured backend is running and try again.");
   }
 
   let data: PredictionApiResponse;

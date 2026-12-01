@@ -1,8 +1,4 @@
-<<<<<<< HEAD
 import React, { useRef, useState } from "react";
-=======
-import React, { useState } from "react";
->>>>>>> origin/main
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from "recharts";
 import { Loader2, TrendingUp } from "lucide-react";
 import SectionHeader from "../components/common/SectionHeader";
@@ -11,7 +7,6 @@ import CurrencySelector from "../components/common/CurrencySelector";
 import { useProject } from "../context/ProjectContext";
 import { COUNTRIES, QUALITY_TIERS } from "../data/regionalRates";
 import { LAND_UNITS, convertToSqFt } from "../utils/unitConversion";
-<<<<<<< HEAD
 import { predictPropertyPrice } from "../services/propertyPredictionService";
 import { formatCurrency } from "../services/currencyService";
 import { useAuth } from "../context/AuthContext";
@@ -19,12 +14,6 @@ import { savePredictionHistory } from "../services/userDataService";
 
 export default function HousePricePrediction() {
   const { user } = useAuth();
-=======
-import { predictPropertyPriceSync } from "../services/propertyPredictionService";
-import { formatCurrency } from "../services/currencyService";
-
-export default function HousePricePrediction() {
->>>>>>> origin/main
   const { currency, landInfo, propertyPrediction, setPropertyPrediction } = useProject();
 
   const [form, setForm] = useState({
@@ -48,16 +37,12 @@ export default function HousePricePrediction() {
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-<<<<<<< HEAD
   const [saveNotice, setSaveNotice] = useState("");
   const predictionInProgress = useRef(false);
-=======
->>>>>>> origin/main
 
   const activeCountry = COUNTRIES.find((c) => c.id === form.country) || COUNTRIES[0];
   const convertedLandSqFt = convertToSqFt(form.landArea, form.landUnit);
 
-<<<<<<< HEAD
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (predictionInProgress.current) return;
@@ -87,21 +72,6 @@ export default function HousePricePrediction() {
       predictionInProgress.current = false;
       setLoading(false);
     }
-=======
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setError("");
-    if (Number(form.landArea) <= 0 || Number(form.builtUpArea) <= 0) {
-      setError("Please enter valid positive values for both land area and built-up area.");
-      return;
-    }
-    setLoading(true);
-    setTimeout(() => {
-      const res = predictPropertyPriceSync(form, currency);
-      setPropertyPrediction(res);
-      setLoading(false);
-    }, 220);
->>>>>>> origin/main
   };
 
   return (
@@ -109,11 +79,7 @@ export default function HousePricePrediction() {
       <SectionHeader
         eyebrow="SquareFootIQ · Real Estate Valuation"
         title="House Price Prediction"
-<<<<<<< HEAD
         subtitle="Explore an experimental machine learning estimate using property size, room count, age, quality, and condition."
-=======
-        subtitle="Estimate the market resale value of an existing property using frontend sample valuation curves prepared for future ML model integration."
->>>>>>> origin/main
         action={
           <div className="w-56">
             <CurrencySelector />
@@ -122,13 +88,8 @@ export default function HousePricePrediction() {
       />
 
       <TransparencyBanner
-<<<<<<< HEAD
         title="Experimental US Housing Model"
         message="This estimate uses a Gradient Boosting model trained on the US Ames Housing dataset. It is not validated for Indian property markets. Location, property type, floors, parking, and furnishing are not model inputs; currency conversion uses the app’s configured exchange rates."
-=======
-        title="Frontend Sample Heuristic Notice"
-        message="No machine learning model or server backend is connected yet. Output below uses clearly labelled local sample valuation calculations prepared for your future ML model."
->>>>>>> origin/main
       />
 
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
@@ -375,10 +336,7 @@ export default function HousePricePrediction() {
           </div>
 
           {error && <p className="text-sm text-[#6E5A88] font-bold">{error}</p>}
-<<<<<<< HEAD
           {saveNotice && <p role="status" className="text-sm text-[#6E5A88]">{saveNotice}</p>}
-=======
->>>>>>> origin/main
 
           <button
             type="submit"
@@ -396,13 +354,8 @@ export default function HousePricePrediction() {
               <TrendingUp className="w-8 h-8 text-[#6E5A88] mx-auto" />
               <h3 className="text-lg font-bold text-[#261E31]">Awaiting Property Valuation</h3>
               <p className="text-sm text-[#4A3D5C]">
-<<<<<<< HEAD
                 Click <strong>Calculate Property Price</strong> to request an experimental estimate
                 from the connected machine learning model.
-=======
-                Click <strong>Calculate Property Price</strong> to inspect sample valuation bands
-                and key property value drivers.
->>>>>>> origin/main
               </p>
             </div>
           ) : (
@@ -410,11 +363,7 @@ export default function HousePricePrediction() {
               <div className="rounded-2xl bg-[#6E5A88] text-white p-6 sm:p-7">
                 <p className="text-xs text-[#CDC4DC] font-bold">{propertyPrediction.sourceLabel}</p>
                 <p className="text-xs text-[#F3EEF8]/85 mt-1">
-<<<<<<< HEAD
                   Experimental Estimated Value ({currency})
-=======
-                  Sample Estimated Market Value ({currency})
->>>>>>> origin/main
                 </p>
                 <p className="text-3xl sm:text-4xl font-bold mt-2 tabular-nums">
                   {formatCurrency(propertyPrediction.estimatedPrice, currency)}

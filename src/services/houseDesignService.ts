@@ -1,4 +1,5 @@
 import { DESIGN_IMAGE_ASSETS, STYLE_GALLERY, type ArchitecturalStyleName } from "../data/designPresets";
+import { ML_API_URL } from "./apiClient";
 
 export interface HouseDesignInput {
   prompt: string;
@@ -39,14 +40,13 @@ export interface HouseDesignResult {
   };
 }
 
-<<<<<<< HEAD
 export async function generateArchitecturalImage(input: HouseDesignInput): Promise<string> {
-  const apiUrl =
-    (import.meta.env.VITE_ML_API_URL as string | undefined)?.replace(/\/$/, "") ||
-    "http://127.0.0.1:5000";
+  if (!ML_API_URL) {
+    throw new Error("The image service is not configured. Set VITE_ML_API_URL to your deployed Render backend URL in Vercel.");
+  }
   let response: Response;
   try {
-    response = await fetch(`${apiUrl}/generate-image`, {
+    response = await fetch(`${ML_API_URL}/generate-image`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -82,8 +82,6 @@ export async function generateArchitecturalImage(input: HouseDesignInput): Promi
   return `data:${data.mime_type || "image/png"};base64,${data.image_data}`;
 }
 
-=======
->>>>>>> origin/main
 export function generateHouseDesignSync(input: HouseDesignInput): HouseDesignResult {
   const galleryMatch = STYLE_GALLERY.find((s) => s.id === input.style) || STYLE_GALLERY[0];
   const floors = Math.max(1, Number(input.floors) || 2);
@@ -124,11 +122,7 @@ export function generateHouseDesignSync(input: HouseDesignInput): HouseDesignRes
 
   return {
     isAiImageApiConnected: false,
-<<<<<<< HEAD
     sourceLabel: "Sample fallback architectural image · Gemini image generation available",
-=======
-    sourceLabel: "Reference Architectural Visualization (Sample Image — AI Image API Not Connected)",
->>>>>>> origin/main
     conceptTitle,
     svgVariant: galleryMatch.svgVariant,
     referenceImage: galleryMatch.image || DESIGN_IMAGE_ASSETS.heroVilla,
