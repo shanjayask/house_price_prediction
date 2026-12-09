@@ -61,6 +61,25 @@ export interface ConversationThread {
 }
 
 const SESSION_STORAGE_KEY = "ai_smart_house_planner_session_v1";
+const PENDING_AUTH_VIEW_KEY = "squarefootiq-pending-auth-view-v1";
+
+type ProtectedProjectView = Extract<AppView, "wizard" | "summary" | "assistant" | "result">;
+
+function isProtectedProjectView(view: string): view is ProtectedProjectView {
+  return view === "wizard" || view === "summary" || view === "assistant" || view === "result";
+}
+
+function readPendingAuthView(): ProtectedProjectView | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const pendingView = window.localStorage.getItem(PENDING_AUTH_VIEW_KEY);
+    if (pendingView && isProtectedProjectView(pendingView)) return pendingView;
+    window.localStorage.removeItem(PENDING_AUTH_VIEW_KEY);
+  } catch {
+    // Continue without a saved return destination when storage is unavailable.
+  }
+  return null;
+}
 
 function createInitialConversation(): ConversationThread {
   return {
@@ -141,8 +160,21 @@ interface ProjectContextValue {
 const ProjectContext = createContext<ProjectContextValue | null>(null);
 
 export function ProjectProvider({ children }: { children: React.ReactNode }) {
-  const { user } = useAuth();
-  const [view, setView] = useState<AppView>("landing");
+  const { user, isAuthenticated, isReady } = useAuth();
+  const [view, setViewState] = useState<AppView>("landing");
+  const setView: React.Dispatch<React.SetStateAction<AppView>> = (nextView) => {
+    const requestedView = typeof nextView === "function" ? nextView(view) : nextView;
+    if (isProtectedProjectView(requestedView) && (!isReady || !isAuthenticated)) {
+      try {
+        window.localStorage.setItem(PENDING_AUTH_VIEW_KEY, requestedView);
+      } catch {
+        // The auth guard still protects project pages if storage is unavailable.
+      }
+      setViewState(isReady ? "login" : requestedView);
+      return;
+    }
+    setViewState(requestedView);
+  };
   const [wizardStep, setWizardStep] = useState<number>(1);
   const [projectName, setProjectName] = useState("SquareFootIQ Courtyard Residence");
   const [currency, setCurrency] = useState<CurrencyCode>("INR");
@@ -283,6 +315,39 @@ export function ProjectProvider({ children }: { children: React.ReactNode }) {
       // Ignore storage errors
     }
   }, [landInfo, constructionConfig, houseDesignInput, currency, projectName]);
+
+  // Keep project pages inaccessible until Supabase has restored the session.
+  // A guest's intended view is stored locally so it survives signup confirmation.
+  useEffect(() => {
+    if (!isReady) return;
+
+    if (!isAuthenticated) {
+      if (isProtectedProjectView(view)) {
+        try {
+          window.localStorage.setItem(PENDING_AUTH_VIEW_KEY, view);
+        } catch {
+          // The user can still sign in; only cross-refresh return navigation is unavailable.
+        }
+        setViewState("login");
+      }
+      return;
+    }
+
+    const pendingView = readPendingAuthView();
+    if (pendingView) {
+      try {
+        window.localStorage.removeItem(PENDING_AUTH_VIEW_KEY);
+      } catch {
+        // Ignore storage cleanup failures; the destination is validated before use.
+      }
+      if (pendingView !== view) setViewState(pendingView);
+      return;
+    }
+
+    // Preserve the existing post-auth destination for people who sign in or
+    // create an account without first requesting a particular project view.
+    if (view === "login" || view === "signup") setViewState("result");
+  }, [isAuthenticated, isReady, view]);
 
   const constructionResult = useMemo(
     () => calculateConstructionCostSync({ ...landInfo, ...constructionConfig }, currency),

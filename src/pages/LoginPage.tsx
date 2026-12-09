@@ -43,11 +43,7 @@ export default function LoginPage() {
       return;
     }
 
-    setSuccess(res.message || "Signed in. Redirecting to your SquareFootIQ dashboard...");
-    setTimeout(() => {
-      setView("result");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }, 550);
+    setSuccess(res.message || "Signed in. Opening your SquareFootIQ project...");
   };
 
   const handleGoogleClick = () => {

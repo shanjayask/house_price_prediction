@@ -45,12 +45,6 @@ export default function SignUpPage() {
     }
 
     setSuccess(res.message || "Account created.");
-    if (res.user) {
-      setTimeout(() => {
-        setView("result");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }, 600);
-    }
   };
 
   return (

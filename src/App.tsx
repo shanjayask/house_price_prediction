@@ -12,12 +12,26 @@ import LoginPage from "./pages/LoginPage";
 import SignUpPage from "./pages/SignUpPage";
 import ForgotPasswordPage from "./pages/ForgotPasswordPage";
 import BrandLogo from "./components/common/BrandLogo";
-import { AuthProvider } from "./context/AuthContext";
+import { AuthProvider, useAuth } from "./context/AuthContext";
+
+const protectedProjectViews = new Set(["wizard", "summary", "assistant", "result"]);
 
 function MainWorkspace() {
   const { view, setView } = useProject();
+  const { isAuthenticated, isReady } = useAuth();
 
   const renderView = () => {
+    if (protectedProjectViews.has(view)) {
+      if (!isReady) {
+        return (
+          <div className="min-h-[40vh] flex items-center justify-center text-sm text-[#4A3D5C]" role="status" aria-live="polite">
+            Restoring your secure session…
+          </div>
+        );
+      }
+      if (!isAuthenticated) return <LoginPage />;
+    }
+
     switch (view) {
       case "landing":
         return <LandingPage />;
